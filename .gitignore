@@ -1,0 +1,5 @@
+# Local-only tools and archive files
+preview-server.ps1
+本地预览*.bat
+oc-data-backup.js
+images/oc/avatars/*.sai2

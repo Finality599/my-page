@@ -1,0 +1,119 @@
+:root {
+  --heiti: "SimHei", "黑体", "Microsoft YaHei", sans-serif;
+  --site-width: 1200px;
+  --text-color: #000000;
+  --highlight-color: #00ffff;
+  --site-panel-color: rgba(255, 255, 255, 0.25);
+  --box-color: #ffffff;
+  --navigation-title-size: 82px;
+  --navigation-text-size: 25px;
+  --introduction-title-size: 56px;
+  --profile-text-size: 25px;
+  --background-image: url("images/background.png");
+}
+
+* { box-sizing: border-box; }
+html, body { min-height: 100%; margin: 0; }
+body {
+  min-width: 900px;
+  min-height: 100vh;
+  color: var(--text-color);
+  font-family: var(--heiti);
+  background-color: #fff;
+  background-image: var(--background-image);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+.site-panel {
+  width: var(--site-width);
+  min-height: 94vh;
+  margin: 3vh auto;
+  padding: 24px 30px 48px;
+  background-color: var(--site-panel-color);
+}
+.banner {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 0 auto 14px;
+}
+.banner img {
+  display: block;
+  width: 1110px;
+  max-width: 100%;
+  height: auto;
+}
+.content-row {
+  display: grid;
+  grid-template-columns: 1fr 2.35fr 1.25fr;
+  gap: 1.2%;
+  align-items: start;
+}
+.navigation-panel {
+  min-height: 43vh;
+  padding: 24px 12px 12px;
+  background-color: var(--box-color);
+}
+.navigation-panel h2 { margin: 0 0 18px; text-align: center; font-size: var(--navigation-title-size); line-height: 1.08; white-space: pre-line; }
+.introduction-panel {
+  display: grid;
+  place-items: center;
+  min-height: 24vh;
+  background-color: var(--box-color);
+}
+.introduction-panel h2 { margin: 0; font-size: var(--introduction-title-size); font-weight: 700; }
+.profile-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 24vh;
+  padding: 1.3vw .7vw;
+  background-color: var(--box-color);
+}
+.avatar-button {
+  display: block;
+  width: min(100%, 150px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.avatar-button img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.avatar-button:focus-visible { outline: 3px solid #000; outline-offset: 4px; }
+.avatar-button.bounce { animation: avatar-pop 260ms cubic-bezier(.2,.8,.3,1.25); }
+@keyframes avatar-pop {
+  0% { transform: translateY(0) scale(1); }
+  42% { transform: translateY(-14px) scale(1.06); }
+  72% { transform: translateY(0) scale(.97); }
+  88% { transform: translateY(-4px) scale(1.01); }
+  100% { transform: translateY(0) scale(1); }
+}
+.name-highlight { color: var(--highlight-color); font-weight: 700; }
+.profile-panel p { margin: 20px 0 0; text-align: center; font-size: var(--profile-text-size); }
+
+
+
+.navigation-items { display: flex; flex-direction: column; gap: 10px; }
+.navigation-item { display: flex; align-items: center; gap: 9px; min-height: 32px; font-size: var(--navigation-text-size); line-height: 1.2; }
+.navigation-item img { display: block; flex: 0 0 30px; width: 30px; height: 30px; object-fit: contain; }
+.navigation-item a { color: inherit; text-decoration: none; }
+.navigation-item a:hover { text-decoration: underline; }
+
+/* 首页标题的楷体斜体样式与导航悬停效果 */
+.navigation-panel h2,
+.introduction-panel h2 {
+  font-family: "KaiTi", "楷体", "STKaiti", "KaiTi_GB2312", serif;
+  font-style: italic;
+}
+.navigation-panel h2 {
+  color: #00ffff;
+  -webkit-text-stroke: 6px #0000FF;
+  paint-order: stroke fill;
+}
+.navigation-item a:hover {
+  color: var(--highlight-color);
+}
+

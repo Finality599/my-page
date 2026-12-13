@@ -1,0 +1,81 @@
+:root {
+  --heiti: "SimHei", "黑体", "Microsoft YaHei", sans-serif;
+  --wiki-panel: rgba(255, 255, 255, 0.8);
+  --wiki-gap: 24px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body.oc-page {
+  min-width: 1200px;
+  min-height: 100vh;
+  margin: 0;
+  color: #111;
+  font-family: var(--heiti);
+  background: #fff url("images/background.png") center center / cover fixed no-repeat;
+}
+.exit-link {
+  position: fixed;
+  z-index: 5;
+  top: 20px;
+  left: 24px;
+  color: #000;
+  font-size: 24px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.exit-link:hover { text-decoration: underline; }
+.wiki-layout {
+  display: grid;
+  grid-template-columns: 18% minmax(0, 1fr) 21%;
+  gap: var(--wiki-gap);
+  align-items: start;
+  width: min(82vw, 1590px);
+  min-width: 1200px;
+  margin: 10vh auto 48px;
+}
+.wiki-nav, .wiki-main, .wiki-side, .birthplace-section, .article-section {
+  background: var(--wiki-panel);
+}
+.wiki-nav {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 82vh;
+  padding: 28px 26px;
+}
+.wiki-nav h1, .wiki-side h2 { margin: 0 0 8px; font-size: 28px; }
+.wiki-nav a, .wiki-side a { color: #111; font-size: 22px; line-height: 1.5; text-decoration: none; }
+.wiki-nav a:hover, .wiki-side a:hover, .person-name:hover { text-decoration: underline; }
+.wiki-main { min-height: 82vh; padding: 26px 30px 40px; }
+.wiki-side {
+  position: sticky;
+  top: 20px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  min-height: 82vh;
+  padding: 28px 26px;
+}
+.wiki-side ul { margin: 14px 0; padding: 0; list-style: none; }
+.wiki-side li { margin: 8px 0; }
+.page-title { margin: 0 0 22px; font-size: 34px; }
+.birthplace-section { margin: 0 0 24px; padding: 18px 18px 20px; scroll-margin-top: 18px; }
+.birthplace-section h2 { margin: 0 0 12px; font-size: 27px; }
+.person-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 16px; }
+.person-card { display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center; }
+.person-photo-link { display: block; width: 100%; max-width: 180px; }
+.person-card img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.person-name { margin-top: 6px; color: #111; font-size: 22px; text-decoration: none; }
+.article-section { margin: 0 0 24px; padding: 22px 24px; scroll-margin-top: 18px; }
+.article-section h2 { margin: 0 0 16px; font-size: 28px; }
+.article-section p, .history-list { margin: 0; font-size: 22px; line-height: 1.8; }
+.history-list { padding-left: 28px; }
+.profile-name { margin: 0 0 18px; text-align: center; font-size: 28px; }
+.profile-photo { display: block; width: min(100%, 220px); height: auto; aspect-ratio: 1; object-fit: cover; margin: 0 auto 20px; }
+.profile-facts { display: grid; grid-template-columns: 5em 1fr; gap: 9px 4px; margin: 0; font-size: 20px; }
+.profile-facts dt { font-weight: 700; }
+.profile-facts dd { margin: 0; }
+
+/* 将人物总览、人物档案等页面标题居中 */
+.page-title { text-align: center; font-family: KaiTi, "楷体", serif; font-style: italic; color: #00ffff; -webkit-text-stroke: 3px #0000ff; paint-order: stroke fill; }

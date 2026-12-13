@@ -1,0 +1,81 @@
+:root {
+  --heiti: "SimHei", "黑体", "Microsoft YaHei", sans-serif;
+  --panel: rgba(255, 255, 255, 0.8);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body.articles-page {
+  min-width: 1200px;
+  min-height: 100vh;
+  margin: 0;
+  color: #111;
+  font-family: var(--heiti);
+  background: #fff url("images/background.png") center center / cover fixed no-repeat;
+}
+.articles-exit {
+  position: fixed;
+  z-index: 5;
+  top: 20px;
+  left: 24px;
+  color: #000;
+  font-size: 24px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.articles-exit:hover { text-decoration: underline; }
+.articles-layout {
+  display: grid;
+  grid-template-columns: 18% minmax(0, 1fr) 21%;
+  gap: 24px;
+  align-items: start;
+  width: min(82vw, 1590px);
+  min-width: 1200px;
+  margin: 10vh auto 48px;
+}
+.articles-nav, .articles-main, .articles-side {
+  background: var(--panel);
+  padding: 26px;
+}
+.articles-nav {
+  position: sticky;
+  top: 20px;
+  min-height: 82vh;
+}
+.articles-nav h1, .articles-side h2 { margin: 0 0 18px; font-size: 28px; }
+.articles-nav details { margin: 0 0 12px; }
+.articles-nav summary { cursor: pointer; font-size: 22px; line-height: 1.6; }
+.articles-nav ul, .articles-side ul { margin: 8px 0 16px; padding: 0; list-style: none; }
+.articles-nav li, .articles-side li { margin: 8px 0; font-size: 18px; line-height: 1.5; }
+.articles-nav a, .articles-side a { color: #111; text-decoration: none; }
+.articles-nav a:hover, .articles-side a:hover { color: #00ffff; text-decoration: underline; }
+.articles-main { min-height: 82vh; padding: 30px 36px 48px; }
+.category-heading { margin: 0 0 24px; text-align: center; font-size: 30px; }
+.article-title { margin: 0 0 24px; text-align: center; font-size: 32px; }
+.article-body { width: fit-content; max-width: 100%; margin: 0 auto; text-align: left; font-size: 22px; line-height: 1.9; overflow-wrap: anywhere; }
+.article-paragraph { margin: 0 0 1.4em; white-space: normal; }
+.articles-side { position: sticky; top: 20px; min-height: 82vh; max-height: calc(100vh - 40px); overflow-y: auto; }
+
+
+.empty-category, .empty-message { color: #555; line-height: 1.7; }
+
+.articles-nav summary::marker { color: #00ffff; }
+.articles-nav summary::-webkit-details-marker { color: #00ffff; }
+.articles-nav li, .articles-side li { list-style: none; }
+
+/* 文章页分类标题与诗歌排版 */
+.category-heading {
+  font-family: "KaiTi", "楷体", "STKaiti", "KaiTi_GB2312", serif;
+  font-style: italic;
+  color: #00ffff;
+  -webkit-text-stroke: 3px #000000;
+  paint-order: stroke fill;
+}
+.article-title { font-size: 24px; }
+.article-body {
+  font-family: "KaiTi", "楷体", "STKaiti", "KaiTi_GB2312", serif;
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+.article-entry { margin: 0 0 64px; scroll-margin-top: 18px; }
+.article-entry + .article-entry { padding-top: 28px; border-top: 1px solid rgba(0, 0, 0, .2); }
